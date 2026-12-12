@@ -34,13 +34,15 @@ class VigenereCipher:
         str
             The shifted letter.
         """
-        new_offset = ord(letter)
-        if forward == False:
+
+        new_offset = ord(letter) - self.offset
+
+        if forward:
             new_offset += shift
-            shifted_letter = chr(new_offset)
+            shifted_letter = chr((new_offset % 26) + self.offset)
         else:
             new_offset -= shift
-            shifted_letter = chr(new_offset)
+            shifted_letter = chr((new_offset % 26) + self.offset)
         
         return shifted_letter
 
