@@ -36,10 +36,10 @@ class VigenereCipher:
         """
         new_offset = ord(letter)
         if forward == False:
-            new_offset += shift
+            new_offset -= shift
             shifted_letter = chr(new_offset)
         else:
-            new_offset -= shift
+            new_offset += shift
             shifted_letter = chr(new_offset)
         
         return shifted_letter
